@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500&family=Anton&family=Special+Elite&family=Abril+Fatface&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500&family=Anton&family=Special+Elite&family=Abril+Fatface&family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0a14;--bg2:#1a1230;--ink:#f6eee6;--muted:#b9a9c9;--accent:#f4a7b9;--gold:#f3d27a;--card-border:#ffffff1a;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
@@ -120,6 +120,73 @@ body.has-bg .eyebrow,body.has-bg h1,body.has-bg .sub,body.has-bg .date-line{text
 .gift-btn{margin-top:1.4rem}
 @media (max-width:380px){.eyebrow{font-size:.58rem}}
 .sub:empty{display:none}
+
+/* ================= CUTE SCRAPBOOK THEME ================= */
+/* top line: vintage typewriter + sparkles + pink squiggle */
+.eyebrow{position:relative;font-family:"Courier Prime",monospace;font-weight:700;color:#f6e9dc;letter-spacing:.2em;font-size:.6rem;
+  padding:0 .5rem .7rem;margin-bottom:1rem;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='8' viewBox='0 0 120 8'><path d='M2 4 Q 7 0 12 4 T 22 4 T 32 4 T 42 4 T 52 4 T 62 4 T 72 4 T 82 4 T 92 4 T 102 4 T 112 4 T 118 4' fill='none' stroke='%23ff8fab' stroke-width='1.8' stroke-linecap='round'/></svg>") center bottom/7.5rem 6px no-repeat}
+.eyebrow::before,.eyebrow::after{display:inline-block;font-size:.8rem;line-height:1;vertical-align:-.05em;letter-spacing:0;animation:twinkle 2.4s ease-in-out infinite}
+.eyebrow::before{content:"✧";color:#ff8fab;margin-right:.55em}
+.eyebrow::after{content:"✦";color:#f3d27a;margin-left:.35em;animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+@media (max-width:380px){.eyebrow{font-size:.56rem;letter-spacing:.14em}}
+
+/* ransom headline */
+h1#cdTitle{position:relative;font-size:1rem;line-height:1.55;max-width:24rem}
+h1 .word{display:inline-block;white-space:nowrap}
+h1 .sp{display:inline-block;width:.5em}
+h1 .cut{font-size:clamp(1.2rem,5.8vw,1.95rem);padding:.12em .13em .05em;margin:0 .03em;border-radius:2px;box-shadow:0 2px 4px #0006}
+.k1{background:#fbf3e6;color:#2b2233;font-family:"Abril Fatface",serif}
+.k2{background:#141217;color:#fbf3e6;font-family:"Special Elite",monospace}
+.k3{background:#d9c6f7;color:#2b2233;font-family:Anton,Impact,sans-serif}
+.k4{background:#fde68a;color:#2b2233;font-family:"Playfair Display",serif;font-style:italic;font-weight:800}
+.k5{background:#fff;color:#111;font-family:"Courier Prime",monospace;font-weight:700}
+.p1{background:#ffb3c7;color:#3a2430;font-family:"Abril Fatface",serif}
+.p2{background:#ff8fab;color:#fff;font-family:Anton,Impact,sans-serif}
+.spk{position:absolute;display:block;width:14px;height:14px;pointer-events:none;animation:twinkle2 2.6s ease-in-out infinite}
+.spk svg{display:block;width:100%;height:100%}
+.spk.s1{left:-16px;top:-6px}
+.spk.s2{right:-14px;top:-12px;width:10px;height:10px;animation-delay:.9s}
+.spk.s3{right:-20px;bottom:2px;width:9px;height:9px;animation-delay:1.7s}
+@keyframes twinkle2{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.4;transform:scale(.7) rotate(20deg)}}
+.h1-heart{display:inline-block;width:1.25em;height:1.15em;vertical-align:-.15em;margin-left:.15em;font-size:clamp(1.1rem,5.2vw,1.7rem);transform:rotate(12deg);filter:drop-shadow(0 2px 2px #0006)}
+.h1-heart svg{width:100%;height:100%;display:block}
+
+/* cuter washi tape */
+.unit:nth-child(1)::before{background:linear-gradient(90deg,#f7a8c099 50%,#0000 50%) 0 0/8px 8px,linear-gradient(#f7a8c099 50%,#0000 50%) 0 0/8px 8px,#fde4ece6}
+.unit:nth-child(2)::before{background:radial-gradient(#ff8fab 1.4px,#0000 1.9px) 0 0/8px 8px,#f9e7a5e6}
+.unit:nth-child(3)::before{background:repeating-linear-gradient(90deg,#d6c2f7e0 0 4px,#ebe0fce0 4px 8px)}
+.unit:nth-child(4)::before{background:radial-gradient(#fff 1.4px,#0000 1.9px) 0 0/7px 7px,#b9e4cfe6}
+
+/* cute stickers */
+.stk{filter:drop-shadow(0 2px 2px #0005)}
+.stk-bow{width:30px;height:23px;top:-14px;right:-12px;transform:rotate(12deg)}
+.stk-kheart{width:25px;height:23px;bottom:-11px;right:-10px;transform:rotate(-10deg)}
+.stk-daisy{width:25px;height:25px;top:-13px;left:-11px;transform:rotate(-8deg)}
+.stk-cherry{width:25px;height:25px;bottom:-12px;left:-11px;transform:rotate(-6deg)}
+@media (max-width:380px){.stk-bow{width:25px;height:19px}.stk-kheart,.stk-daisy,.stk-cherry{width:21px;height:21px}}
+
+/* date as a cute paper label with gingham tape */
+.date-line{position:relative;display:inline-block;background:#fbf3e6;color:#3a2430;font-family:"Special Elite",monospace;font-style:normal;
+  font-size:.8rem;padding:.4rem .85rem .35rem;transform:rotate(1.5deg);box-shadow:0 4px 10px #0008;border-radius:2px;text-shadow:none!important}
+.date-line::before{content:"";position:absolute;left:-10px;top:-6px;width:34px;height:12px;transform:rotate(-30deg);
+  background:linear-gradient(90deg,#f7a8c099 50%,#0000 50%) 0 0/6px 6px,linear-gradient(#f7a8c099 50%,#0000 50%) 0 0/6px 6px,#fde4ece6;box-shadow:0 1px 2px #0003}
+.date-line .h{color:#ff8fab}
+
+/* bigger on PC / tablet */
+@media (min-width:700px){
+  .eyebrow{font-size:.72rem}
+  h1#cdTitle{max-width:none}
+  h1 .cut{font-size:2.3rem}
+  .h1-heart{font-size:2.1rem}
+  .timer{width:min(100%,30rem)}
+  .num{font-size:3rem}
+  .cut{font-size:.78rem}
+  .stk-bow{width:36px;height:27px}.stk-kheart,.stk-daisy,.stk-cherry{width:30px;height:30px}
+  .date-line{font-size:.95rem}
+  .spk.s1{width:18px;height:18px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,7 +228,7 @@ const CONFIG = {
   // Custom background: upload the picture next to index.html and put its exact name here, e.g. "bg.jpg".
   // "" = plain starry sky.
   background: "bg.jpeg",
-  backgroundMobile: "bg.jpeg",   // optional tall/portrait version for phones, e.g. "bg-phone.jpg"
+  backgroundMobile: "",   // optional tall/portrait version for phones, e.g. "bg-phone.jpg"
   stars: true,            // twinkling stars on top of your picture (false = off)
   lift: "9vh",            // how far the text sits above the bottom of the screen ("5vh" lower, "15vh" higher)
 };
@@ -199,6 +266,7 @@ function showGift(){
   clearInterval(timerId);
   $("cdEyebrow").textContent = "It's time";
   $("cdTitle").innerHTML = "Happy Birthday, <em>" + esc(CONFIG.name) + "</em>";
+  delete $("cdTitle").dataset.src; ransomize($("cdTitle"));
   $("teaser").textContent = "Your present is ready.";
   $("timer").classList.add("hidden");
   $("dateLine").classList.add("hidden");
@@ -219,13 +287,34 @@ $("giftBtn").addEventListener("click", () => {
 
 /* ---------- Scrapbook decorations ---------- */
 (function(){
-  const HEART = '<svg viewBox="0 0 32 30"><path d="M16 27.5C5 19.6 1.6 13.4 3.4 8.2 5.2 3 12 1.8 16 7.6 20 1.8 26.8 3 28.6 8.2 30.4 13.4 27 19.6 16 27.5Z" fill="#e5484d" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 9.5c1-2 3-2.6 4.6-2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>';
-  const STAR  = '<svg viewBox="0 0 32 32"><path d="M16 2.5l3.9 8.3 9 1-6.7 6.2 1.8 8.9L16 22.4 8 26.9l1.8-8.9L3.1 11.8l9-1z" fill="#f3d27a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+  const twoLayer = (vb, inner, outline) =>
+    '<svg viewBox="' + vb + '"><g stroke="' + (outline || '#fff') + '" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">' + inner + '</g>' + inner + '</svg>';
+  const BOW = twoLayer("0 0 48 36",
+    '<path d="M22 17 L14 33 L19 31 L21 35 L24.5 18Z" fill="#f490b0"/><path d="M26 17 L34 33 L29 31 L27 35 L23.5 18Z" fill="#f490b0"/>' +
+    '<path d="M24 16C16 4 4 2 3 10 2 18 14 20 24 16Z" fill="#f7a8c0"/><path d="M24 16C32 4 44 2 45 10 46 18 34 20 24 16Z" fill="#f7a8c0"/>' +
+    '<ellipse cx="24" cy="16" rx="4.6" ry="5.2" fill="#f27fa3"/>');
+  const BOW_LINES = '<path d="M8 10C12 9 17 12 21 15M40 10C36 9 31 12 27 15" stroke="#e77fa0" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+  const KHEART = twoLayer("0 0 40 36",
+    '<path d="M20 33C6 23 1 15 4 8.5 7 2.5 15 2 20 9 25 2 33 2.5 36 8.5 39 15 34 23 20 33Z" fill="#ff8fab"/>');
+  const KFACE = '<circle cx="14" cy="15" r="1.9" fill="#3a2430"/><circle cx="26" cy="15" r="1.9" fill="#3a2430"/>' +
+    '<ellipse cx="10.5" cy="19" rx="2.7" ry="1.6" fill="#ff4f7e" opacity=".55"/><ellipse cx="29.5" cy="19" rx="2.7" ry="1.6" fill="#ff4f7e" opacity=".55"/>' +
+    '<path d="M17.5 18.3Q20 21 22.5 18.3" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M8.5 9.5Q10.5 6.5 13.5 6.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>';
+  const PETALS = [0,45,90,135,180,225,270,315].map(a => '<ellipse cx="20" cy="10.5" rx="5" ry="8.5" transform="rotate(' + a + ' 20 20)"/>').join("");
+  const DAISY = twoLayer("0 0 40 40", '<g fill="#fffdf8">' + PETALS + '</g><circle cx="20" cy="20" r="6.3" fill="#f7d154"/>', "#f4b6c8");
+  const DFACE = '<circle cx="18" cy="19.3" r="1" fill="#3a2430"/><circle cx="22" cy="19.3" r="1" fill="#3a2430"/><path d="M18.4 21.4Q20 22.8 21.6 21.4" stroke="#3a2430" stroke-width="1" fill="none" stroke-linecap="round"/>';
+  const CHERRY = twoLayer("0 0 40 40",
+    '<path d="M13 25Q17 12 26 5M27.5 27Q26 15 26 5" stroke="#5a8f3c" stroke-width="2.2" fill="none"/>' +
+    '<path d="M26 5C31 0.5 37 2.5 37.5 7 33 9.5 29 8.5 26 5Z" fill="#7cbf5a"/>' +
+    '<circle cx="12.5" cy="29" r="7.5" fill="#e5484d"/><circle cx="28" cy="30" r="7.5" fill="#d93a48"/>');
+  const CSHINE = '<ellipse cx="10" cy="26.3" rx="2" ry="1.3" fill="#fff" opacity=".8" transform="rotate(-30 10 26.3)"/><ellipse cx="25.5" cy="27.3" rx="2" ry="1.3" fill="#fff" opacity=".8" transform="rotate(-30 25.5 27.3)"/>';
+  const addInside = (svg, extra) => svg.replace("</svg>", extra + "</svg>");
+  window.KHEART_SVG = addInside(KHEART, KFACE);
   const stickers = [
-    '<span class="stk stk-heart">' + HEART + '</span>',
-    '<span class="stk stk-stamp"><i>♥</i></span>',
-    '<span class="stk stk-star">' + STAR + '</span>',
-    '<span class="stk stk-xo">xoxo</span>'
+    '<span class="stk stk-bow">' + addInside(BOW, BOW_LINES) + '</span>',
+    '<span class="stk stk-kheart">' + window.KHEART_SVG + '</span>',
+    '<span class="stk stk-daisy">' + addInside(DAISY, DFACE) + '</span>',
+    '<span class="stk stk-cherry">' + addInside(CHERRY, CSHINE) + '</span>'
   ];
   const styles = ["c1","c2","c3","c4","c5"];
   const tilt = [-6,4,-2,7,-4,3,-7,5];
@@ -239,6 +328,29 @@ $("giftBtn").addEventListener("click", () => {
   });
 })();
 
+
+
+/* ---------- Cute ransom headline ---------- */
+function ransomize(h){
+  if (!h) return;
+  if (!h.dataset.src) h.dataset.src = h.innerHTML;          // keep the original text so it can be re-cut
+  const src = document.createElement("div"); src.innerHTML = h.dataset.src;
+  const S = ["k1","k2","k3","k4","k5","k2","k1","k3"], T = [-5,3,-2,6,-4,2,-6,4,-3,5];
+  let k = 0, pinkK = 0;
+  const cutWord = (w, pink) => '<span class="word">' + [...w].map(ch => {
+    const cls = pink ? (pinkK++ % 2 ? "p2" : "p1") : S[k % S.length];
+    const t = T[k++ % T.length];
+    return '<span class="cut ' + cls + '" style="transform:rotate(' + t + 'deg)">' + esc(ch) + '</span>';
+  }).join("") + '</span>';
+  const cut = (text, pink) => text.split(/(\s+)/).map(w => /^\s+$/.test(w) ? '<span class="sp"></span>' : (w ? cutWord(w, pink) : "")).join("");
+  let out = "";
+  src.childNodes.forEach(n => { out += cut(n.textContent, n.nodeType !== 3); });
+  const SPK = c => '<svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z" fill="' + c + '"/></svg>';
+  h.innerHTML = out + (window.KHEART_SVG ? '<span class="h1-heart">' + window.KHEART_SVG + '</span>' : "") +
+    '<span class="spk s1">' + SPK("#ff8fab") + '</span><span class="spk s2">' + SPK("#f3d27a") + '</span><span class="spk s3">' + SPK("#fff") + '</span>';
+}
+ransomize($("cdTitle"));
+$("dateLine").innerHTML = '<span class="h">♥</span> ' + esc(CONFIG.dateLabel) + ' <span class="h">♥</span>';
 
 /* ---------- Background ---------- */
 (function(){
