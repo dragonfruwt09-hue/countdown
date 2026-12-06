@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500&family=Anton&family=Special+Elite&family=Abril+Fatface&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0a14;--bg2:#1a1230;--ink:#f6eee6;--muted:#b9a9c9;--accent:#f4a7b9;--gold:#f3d27a;--card-border:#ffffff1a;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
@@ -26,7 +26,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .screen.leaving{opacity:0}
 .hidden{display:none!important}
 button{font:inherit;color:inherit}
-.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem;line-height:1.8;text-wrap:balance;max-width:26rem}
 h1{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.2rem,9vw,4rem);line-height:1.1}
 h1 em{font-style:italic;color:var(--accent)}
 .sub{margin-top:1rem;color:var(--muted);max-width:30rem;line-height:1.6;font-size:1rem}
@@ -44,15 +44,92 @@ h1 em{font-style:italic;color:var(--accent)}
 .gift-btn.opening .gift{animation:open .7s ease forwards}
 @keyframes open{to{transform:scale(1.8) rotate(10deg);opacity:0}}
 @media (max-width:380px){.eyebrow{letter-spacing:.18em;font-size:.66rem}}
+
+/* ================= SCRAPBOOK TIMER CARDS ================= */
+.timer{gap:clamp(.75rem,3.6vw,1.7rem);margin:2.8rem 0 2.4rem;padding:0 .35rem}
+.unit{position:relative;background:none;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:1.15rem 0 .95rem;border-radius:0}
+.unit:nth-child(1){transform:rotate(-3deg)}
+.unit:nth-child(2){transform:rotate(2deg) translateY(5px)}
+.unit:nth-child(3){transform:rotate(-1.5deg) translateY(-2px)}
+.unit:nth-child(4){transform:rotate(3deg) translateY(4px)}
+.unit>.paper,.unit>.scrap{position:absolute;display:block}
+.unit>.paper{inset:0;z-index:1;border-radius:3px 6px 2px 5px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),#fbf3e6;
+  box-shadow:0 14px 26px #000a,0 2px 4px #0006,inset 0 0 18px #c9a98a22}
+/* newspaper scrap peeking out from behind */
+.unit>.scrap{z-index:0;width:70%;height:55%;background:repeating-linear-gradient(#0000 0 3px,#4a443b55 3px 4px) 4px 5px/calc(50% - 3px) 100% no-repeat,
+  repeating-linear-gradient(#0000 0 3px,#4a443b55 3px 4px) calc(100% - 4px) 5px/calc(50% - 5px) 100% no-repeat,#e9e3d5;
+  box-shadow:0 4px 10px #0007;clip-path:polygon(0 4%,12% 0,30% 5%,52% 1%,75% 6%,100% 0,97% 30%,100% 62%,96% 100%,70% 95%,44% 100%,20% 94%,0 100%,3% 60%,0 30%)}
+.unit:nth-child(1)>.scrap{left:-12%;bottom:-14%;transform:rotate(-9deg)}
+.unit:nth-child(2)>.scrap{right:-14%;top:-12%;transform:rotate(11deg)}
+.unit:nth-child(3)>.scrap{right:-10%;bottom:-16%;transform:rotate(7deg)}
+.unit:nth-child(4)>.scrap{left:-14%;top:-10%;transform:rotate(-12deg)}
+/* washi tape */
+.unit::before{content:"";position:absolute;z-index:4;top:-9px;left:50%;width:62%;height:17px;transform:translateX(-50%) rotate(-5deg);
+  box-shadow:0 1px 2px #0003;clip-path:polygon(3% 0,97% 0,100% 20%,97% 40%,100% 60%,97% 80%,100% 100%,3% 100%,0 80%,3% 60%,0 40%,3% 20%,0 0)}
+.unit:nth-child(1)::before{background:repeating-linear-gradient(45deg,#f4a7b9d9 0 5px,#fbd3ddd9 5px 10px)}
+.unit:nth-child(2)::before{background:radial-gradient(#c9952e 1.3px,#0000 1.8px) 0 0/7px 7px,#f3d27ad9;transform:translateX(-50%) rotate(4deg)}
+.unit:nth-child(3)::before{background:linear-gradient(#0000001a 1px,#0000 1px) 0 0/5px 5px,linear-gradient(90deg,#0000001a 1px,#0000 1px) 0 0/5px 5px,#d8c3a0e6;transform:translateX(-50%) rotate(-2deg)}
+.unit:nth-child(4)::before{background:repeating-linear-gradient(90deg,#c9a7f4d9 0 4px,#e2d2fbd9 4px 8px);transform:translateX(-50%) rotate(6deg)}
+.unit>.num,.unit>.lbl{position:relative;z-index:2}
+.unit>.num{color:#2b2233}
+/* ransom-note cut-out letters */
+.unit>.lbl{letter-spacing:0;margin-top:.5rem;line-height:1;white-space:nowrap}
+.cut{display:inline-block;padding:.14em .13em .1em;margin:0 .02em;font-size:clamp(.62rem,2.7vw,.82rem);line-height:1;box-shadow:0 1px 1.5px #0004;text-transform:uppercase}
+.c1{background:#141217;color:#fbf3e6;font-family:"Abril Fatface",Georgia,serif}
+.c2{background:#fff;color:#111;font-family:"Special Elite","Courier New",monospace}
+.c3{background:#f4a7b9;color:#2b2233;font-family:Anton,Impact,sans-serif;font-size:clamp(.68rem,2.9vw,.9rem)}
+.c4{background:#e9e3d5;color:#222;font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:700}
+.c5{background:#f3d27a;color:#111;font-family:Anton,Impact,sans-serif}
+/* stickers */
+.stk{position:absolute;z-index:5;display:block;filter:drop-shadow(0 2px 2px #0006)}
+.stk svg{display:block;width:100%;height:100%}
+.stk-heart{width:24px;height:22px;top:-11px;right:-9px;transform:rotate(14deg)}
+.stk-stamp{width:23px;height:27px;bottom:-11px;right:-8px;transform:rotate(-8deg);
+  background:radial-gradient(circle,#0000 1.5px,#fffaf0 1.9px) -2.5px -2.5px/5px 5px;padding:3px}
+.stk-stamp i{display:grid;place-items:center;width:100%;height:100%;background:#e8798f;color:#fff;font-style:normal;font-size:10px}
+.stk-star{width:24px;height:24px;top:-12px;left:-9px;transform:rotate(-12deg)}
+.stk-xo{bottom:-10px;left:-10px;transform:rotate(-10deg);background:#141217;color:#f4a7b9;font-family:"Special Elite",monospace;font-size:10px;padding:2px 4px;letter-spacing:.05em}
+.num.tick{animation:tickPaper .45s ease}
+@keyframes tickPaper{0%{opacity:.2;transform:translateY(-4px) scale(.96)}100%{opacity:1;transform:none}}
+@media (max-width:380px){.stk-heart,.stk-star{width:20px;height:19px}.stk-stamp{width:20px;height:24px}}
+
+/* ================= CUSTOM BACKGROUND + LOWER / SMALLER LAYOUT ================= */
+#bg{position:fixed;inset:0;z-index:-1;background-position:center;background-size:cover;background-repeat:no-repeat}
+#bg::after{content:"";position:absolute;inset:0;display:none;
+  background:linear-gradient(180deg,#0b0a1400 30%,#0b0a1488 58%,#0b0a14d9 82%,#0b0a14f2 100%)}
+body.has-bg #bg::after{display:block}
+body.has-bg::before{display:none}
+#countdown{justify-content:flex-end;padding-bottom:calc(var(--lift,9vh) + var(--safe-b))}
+.eyebrow{font-size:.62rem;margin-bottom:.7rem;max-width:22rem}
+h1{font-size:clamp(1.8rem,7.5vw,3rem)}
+.sub{font-size:.9rem;margin-top:.55rem}
+body.has-bg .eyebrow,body.has-bg h1,body.has-bg .sub,body.has-bg .date-line{text-shadow:0 2px 14px #000c,0 0 2px #0008}
+.timer{width:min(100%,23rem);gap:clamp(.6rem,3vw,1.2rem);margin:1.7rem 0 1.7rem}
+.unit{padding:.8rem 0 .7rem}
+.num{font-size:clamp(1.45rem,6.8vw,2.4rem)}
+.unit>.lbl{margin-top:.4rem}
+.cut{font-size:clamp(.5rem,2.2vw,.66rem)}
+.c3{font-size:clamp(.54rem,2.4vw,.72rem)}
+.unit::before{height:14px;top:-8px}
+.stk-heart,.stk-star{width:19px;height:18px}
+.stk-stamp{width:19px;height:23px}
+.stk-xo{font-size:9px}
+.date-line{font-size:.9rem}
+.gift{font-size:4.6rem}
+.gift-btn{margin-top:1.4rem}
+@media (max-width:380px){.eyebrow{font-size:.58rem}}
+.sub:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="bg"></div>
 <canvas id="stars"></canvas>
 
 <section id="countdown" class="screen">
-  <p class="eyebrow" id="cdEyebrow">Something is waiting for you</p>
-  <h1 id="cdTitle">Not yet, <em>my love</em>.</h1>
+  <p class="eyebrow" id="cdEyebrow">A small gift for the most important day 😘</p>
+  <h1 id="cdTitle">I Love you <em>bby</em></h1>
   <p class="sub" id="teaser"></p>
   <div class="timer" id="timer">
     <div class="unit"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
@@ -75,12 +152,18 @@ const CONFIG = {
   name: "Name",
   unlockAt: "2026-12-23T00:00:00+05:30",     // must match the gallery's unlockAt
   dateLabel: "23 · 12 · 2026",
-  teaser: "Come back when the clock runs out.",
+  teaser: "",                                // small line under the heading ("" = none)
   // Link to the gallery website (your second repo). Keep the trailing slash.
   galleryUrl: "https://USERNAME.github.io/GALLERY-REPO/",
   // Preview: open this page with ?peek=CHANGE_ME to skip the timer.
   // Use the SAME key in the gallery so the gift button lets you through early.
   previewKey: "CHANGE_ME",
+  // Custom background: upload the picture next to index.html and put its exact name here, e.g. "bg.jpg".
+  // "" = plain starry sky.
+  background: "",
+  backgroundMobile: "",   // optional tall/portrait version for phones, e.g. "bg-phone.jpg"
+  stars: true,            // twinkling stars on top of your picture (false = off)
+  lift: "9vh",            // how far the text sits above the bottom of the screen ("5vh" lower, "15vh" higher)
 };
 /* ========================================================= */
 
@@ -133,8 +216,47 @@ $("giftBtn").addEventListener("click", () => {
   setTimeout(() => { location.href = url; }, reduceMotion ? 0 : 650);
 });
 
+
+/* ---------- Scrapbook decorations ---------- */
+(function(){
+  const HEART = '<svg viewBox="0 0 32 30"><path d="M16 27.5C5 19.6 1.6 13.4 3.4 8.2 5.2 3 12 1.8 16 7.6 20 1.8 26.8 3 28.6 8.2 30.4 13.4 27 19.6 16 27.5Z" fill="#e5484d" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 9.5c1-2 3-2.6 4.6-2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>';
+  const STAR  = '<svg viewBox="0 0 32 32"><path d="M16 2.5l3.9 8.3 9 1-6.7 6.2 1.8 8.9L16 22.4 8 26.9l1.8-8.9L3.1 11.8l9-1z" fill="#f3d27a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+  const stickers = [
+    '<span class="stk stk-heart">' + HEART + '</span>',
+    '<span class="stk stk-stamp"><i>♥</i></span>',
+    '<span class="stk stk-star">' + STAR + '</span>',
+    '<span class="stk stk-xo">xoxo</span>'
+  ];
+  const styles = ["c1","c2","c3","c4","c5"];
+  const tilt = [-6,4,-2,7,-4,3,-7,5];
+  document.querySelectorAll("#timer .unit").forEach((u, i) => {
+    u.insertAdjacentHTML("afterbegin", '<i class="scrap"></i><i class="paper"></i>');
+    u.insertAdjacentHTML("beforeend", stickers[i % stickers.length]);
+    const lbl = u.querySelector(".lbl");
+    lbl.innerHTML = [...lbl.textContent].map((ch, j) =>
+      '<span class="cut ' + styles[(i * 2 + j * 3) % styles.length] + '" style="transform:rotate(' + tilt[(i + j * 3) % tilt.length] + 'deg)">' + ch + '</span>'
+    ).join("");
+  });
+})();
+
+
+/* ---------- Background ---------- */
+(function(){
+  document.documentElement.style.setProperty("--lift", CONFIG.lift || "9vh");
+  if (!CONFIG.background && !CONFIG.backgroundMobile) return;
+  document.body.classList.add("has-bg");
+  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+  const set = () => {
+    const src = (portrait.matches && CONFIG.backgroundMobile) ? CONFIG.backgroundMobile : (CONFIG.background || CONFIG.backgroundMobile);
+    $("bg").style.backgroundImage = 'url("' + encodeURI(src) + '")';
+  };
+  set();
+  portrait.addEventListener ? portrait.addEventListener("change", set) : portrait.addListener(set);
+})();
+
 /* ---------- Starfield ---------- */
 (function(){
+  if (CONFIG.stars === false){ $("stars").remove(); return; }
   const cv = $("stars"), ctx = cv.getContext("2d");
   let stars = [], w, h, dpr;
   function resize(){
