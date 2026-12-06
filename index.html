@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something's waiting for you ✨</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a14">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Something's waiting for you ✨">
+<meta property="og:description" content="Open me.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a14;--bg2:#1a1230;--ink:#f6eee6;--muted:#b9a9c9;--accent:#f4a7b9;--gold:#f3d27a;--card-border:#ffffff1a;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100%;color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 120%,var(--bg2) 0%,var(--bg) 60%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.screen{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(2rem + var(--safe-t)) 1.25rem calc(2rem + var(--safe-b));text-align:center;transition:opacity .7s ease}
+.screen.leaving{opacity:0}
+.hidden{display:none!important}
+button{font:inherit;color:inherit}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+h1{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.2rem,9vw,4rem);line-height:1.1}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{margin-top:1rem;color:var(--muted);max-width:30rem;line-height:1.6;font-size:1rem}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.45rem,2.5vw,1.4rem);margin:2.4rem 0 1.4rem;width:min(100%,32rem)}
+.unit{padding:.95rem 0 .75rem;border-radius:1rem;background:#ffffff0d;border:1px solid var(--card-border);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.num{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(1.9rem,9vw,3.6rem);font-variant-numeric:tabular-nums;line-height:1;display:block}
+.num.tick{animation:tick .45s ease}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.lbl{display:block;margin-top:.45rem;font-size:clamp(.55rem,2.4vw,.68rem);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.date-line{font-family:"Fraunces",serif;font-style:italic;color:var(--gold);font-size:1.05rem}
+.gift-btn{margin-top:2rem;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1rem 2rem;touch-action:manipulation}
+.gift{font-size:6rem;line-height:1;animation:float 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 30px #f4a7b955);transition:transform .5s ease}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.gift-btn .hint{letter-spacing:.25em;text-transform:uppercase;font-size:.78rem;color:var(--accent)}
+.gift-btn.opening .gift{animation:open .7s ease forwards}
+@keyframes open{to{transform:scale(1.8) rotate(10deg);opacity:0}}
+@media (max-width:380px){.eyebrow{letter-spacing:.18em;font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<section id="countdown" class="screen">
+  <p class="eyebrow" id="cdEyebrow">Something is waiting for you</p>
+  <h1 id="cdTitle">Not yet, <em>my love</em>.</h1>
+  <p class="sub" id="teaser"></p>
+  <div class="timer" id="timer">
+    <div class="unit"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
+    <div class="unit"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
+    <div class="unit"><span class="num" id="m">--</span><span class="lbl">Mins</span></div>
+    <div class="unit"><span class="num" id="s">--</span><span class="lbl">Secs</span></div>
+  </div>
+  <p class="date-line" id="dateLine"></p>
+  <button class="gift-btn hidden" id="giftBtn" aria-label="Open your gift">
+    <span class="gift">🎁</span>
+    <span class="hint">Tap to open</span>
+  </button>
+</section>
+
+<script>
+/* =========================================================
+   ✏️  EDIT THIS BLOCK
+   ========================================================= */
+const CONFIG = {
+  name: "Name",
+  unlockAt: "2026-12-23T00:00:00+05:30",     // must match the gallery's unlockAt
+  dateLabel: "23 · 12 · 2026",
+  teaser: "Come back when the clock runs out.",
+  // Link to the gallery website (your second repo). Keep the trailing slash.
+  galleryUrl: "https://USERNAME.github.io/GALLERY-REPO/",
+  // Preview: open this page with ?peek=CHANGE_ME to skip the timer.
+  // Use the SAME key in the gallery so the gift button lets you through early.
+  previewKey: "CHANGE_ME",
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const target = new Date(CONFIG.unlockAt).getTime();
+const peek = new URLSearchParams(location.search).get("peek");
+const previewing = CONFIG.previewKey && peek === CONFIG.previewKey;
+
+$("teaser").textContent = CONFIG.teaser;
+$("dateLine").textContent = CONFIG.dateLabel;
+
+const pad = n => String(n).padStart(2, "0");
+const last = {};
+let timerId, giftShown = false;
+function tick(){
+  const diff = target - Date.now();
+  if (diff <= 0 || previewing){ showGift(); return; }
+  const s = Math.floor(diff / 1000);
+  const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  for (const k in v){
+    const t = pad(v[k]);
+    if (last[k] !== t){
+      const el = $(k); el.textContent = t;
+      el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+      last[k] = t;
+    }
+  }
+}
+function showGift(){
+  if (giftShown) return; giftShown = true;
+  clearInterval(timerId);
+  $("cdEyebrow").textContent = "It's time";
+  $("cdTitle").innerHTML = "Happy Birthday, <em>" + esc(CONFIG.name) + "</em>";
+  $("teaser").textContent = "Your present is ready.";
+  $("timer").classList.add("hidden");
+  $("dateLine").classList.add("hidden");
+  $("giftBtn").classList.remove("hidden");
+}
+tick();
+timerId = setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !giftShown) tick(); });
+
+$("giftBtn").addEventListener("click", () => {
+  if (navigator.vibrate) navigator.vibrate(30);
+  $("giftBtn").classList.add("opening");
+  $("countdown").classList.add("leaving");
+  const url = CONFIG.galleryUrl + (previewing ? "?peek=" + encodeURIComponent(peek) : "");
+  setTimeout(() => { location.href = url; }, reduceMotion ? 0 : 650);
+});
+
+/* ---------- Starfield ---------- */
+(function(){
+  const cv = $("stars"), ctx = cv.getContext("2d");
+  let stars = [], w, h, dpr;
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = cv.width = innerWidth * dpr; h = cv.height = innerHeight * dpr;
+    const n = Math.min(Math.round(innerWidth * innerHeight / 3500), 350);
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.2 + .2) * dpr, p: Math.random() * 6.28, s: Math.random() * .02 + .005 }));
+    if (reduceMotion) draw(true);
+  }
+  function draw(once){
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#fff";
+    for (const s of stars){ s.p += s.s; ctx.globalAlpha = .65 + Math.sin(s.p) * .35; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); }
+    if (once !== true) requestAnimationFrame(draw);
+  }
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  resize(); if (!reduceMotion) draw();
+})();
+</script>
+</body>
+</html>
